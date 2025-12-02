@@ -91,3 +91,23 @@ pip3 install --no-binary=h5py h5py
 ```
 CC=mpicc pip3 install --no-cache http://github.com/dedalusproject/dedalus/zipball/v2_master/
 ```
+
+```bash
+#!/bin/bash
+#SBATCH --partition=general
+#SBATCH --constraint=ib
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=64
+#SBATCH --time=3:00:00
+#SBATCH --mem-per-cpu=8G
+#SBATCH --job-name=KolmoOB
+#SBATCH --output=output.dat
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=ydubief@uvm.edu
+
+source ~/.bashrc
+source ~/opt-d2/miniconda/bin/activate
+
+cd /gpfs1/home/y/d/ydubief/Simulations/dedalus/2D/Kolmo/Oldroyd-B
+mpirun python3 drive_kolmogorov2D.py
+```
