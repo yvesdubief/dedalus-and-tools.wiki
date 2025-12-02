@@ -1,4 +1,26 @@
+First make sure that your .bashrc is updated:
+```bash
+# .bashrc
 
+# User specific aliases and functions
+
+# Source global definitions
+if [ -f /etc/bashrc ]; then
+        . /etc/bashrc
+fi
+
+alias rm='rm -i'
+alias mv='mv -i'
+alias cp='cp -i'
+alias lh='ls -l -h'
+alias ll='ls -l '
+alias compilenode="srun --partition=general --constraint=ib --mem=80gb --nodes=1     --ntasks-per-node=1 --cpus-per-task=4 --time=3:00:00 --pty /bin/bash"
+module load gcc/13.3.0-xp3epyt
+module load openmpi/5.0.5-ib
+export PATH=.:$HOME/.local/bin:$PATH
+```
+If needed `source ~/.bashrc`
+Start by login to a compilenode
 ```
 wget "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
 ```
@@ -67,5 +89,5 @@ CC=mpicc pip3 install mpi4py==3.1.6
 pip3 install --no-binary=h5py h5py
 ```
 ```
-CC=mpicc pip3 install --no-cache --no-build-isolation http://github.com/dedalusproject/dedalus/zipball/v2_master/
+CC=mpicc pip3 install --no-cache http://github.com/dedalusproject/dedalus/zipball/v2_master/
 ```
